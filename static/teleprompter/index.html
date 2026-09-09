@@ -16,6 +16,7 @@
       margin: 0;
       padding: 0;
       height: 100vh !important;
+      height: 100dvh !important;
       font-family: Arial, sans-serif;
       background: #000;
       color: #fff;
@@ -128,6 +129,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       --guide-position: 40%;
     }
@@ -298,6 +300,7 @@
       left: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
+      height: 100dvh !important;
       background: #111 !important;
       z-index: 1000 !important;
       flex-direction: column !important;
@@ -688,6 +691,7 @@
       left: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
+      height: 100dvh !important;
       background: #111 !important;
       z-index: 1000 !important;
       flex-direction: column !important;
@@ -886,6 +890,7 @@
 
     #content-column {
       height: 100vh;
+      height: 100dvh;
     }
 
     #control-column {
@@ -911,6 +916,8 @@
       align-items: center;
       gap: 8px;
       width: auto;
+      max-width: calc(100vw - 16px);
+      box-sizing: border-box;
       flex: 0 0 auto;
       justify-content: center;
       margin: 0;
@@ -1107,20 +1114,60 @@
     }
 
     @media (max-width: 480px) {
+      #control-column {
+        left: 8px;
+        right: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        width: auto;
+      }
+
       #control-row {
+        flex-wrap: wrap;
         gap: 6px;
-        padding: 6px;
+        max-width: calc(100vw - 16px);
+        padding: 0;
       }
 
       #control-row button {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        min-height: 40px;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        padding: 8px;
       }
 
       #voice-status {
-        max-width: 68px;
+        display: none;
+      }
+
+      .voice-control {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        gap: 0;
+        justify-content: center;
+      }
+
+      .voice-control #voice-button {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #control-row {
+        gap: 4px;
+      }
+
+      #control-row button,
+      .voice-control,
+      .voice-control #voice-button {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        min-height: 34px;
       }
     }
   </style>
