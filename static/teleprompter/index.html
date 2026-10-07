@@ -168,7 +168,7 @@
       content: "";
       position: absolute;
       left: 0;
-      right: 0;
+      right: var(--scrollbar-size, 14px);
       top: var(--guide-position);
       height: 44px;
       transform: translateY(-50%);
@@ -182,7 +182,10 @@
     #content-column::before {
       content: "";
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: var(--scrollbar-size, 14px);
+      bottom: 0;
+      left: 0;
       background:
         linear-gradient(to bottom, var(--prompter-bg, #000) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 76%, var(--prompter-bg, #000) 100%);
       pointer-events: none;
@@ -196,16 +199,40 @@
     }
 
     #scroll-container {
+      --text-width: 100%;
+      --text-padding: 20px;
       font-size: 32px;
       line-height: 1.5;
       white-space: pre-wrap;
       height: 100%;
       overflow-y: auto;
-      padding: 20px;
+      padding: var(--text-padding);
+      padding-inline: calc(((100% - var(--text-width)) / 2) + var(--text-padding));
       box-sizing: border-box;
       max-width: 100%;
-      margin: 0 auto;
-      transition: max-width 0.3s ease;
+      margin: 0;
+      scrollbar-color: #2a2a2a #050505;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin;
+      transition: padding-inline 0.3s ease;
+    }
+
+    #scroll-container::-webkit-scrollbar {
+      width: var(--scrollbar-size, 14px);
+    }
+
+    #scroll-container::-webkit-scrollbar-track {
+      background: #050505;
+    }
+
+    #scroll-container::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border: 3px solid #050505;
+      border-radius: 999px;
+    }
+
+    #scroll-container::-webkit-scrollbar-thumb:hover {
+      background: #3a3a3a;
     }
 
     .setting {
@@ -1301,11 +1328,11 @@
         <div class="setting slider desktop-only">
           <label for="width-range">Text Width</label>
           <div class="input-group">
-            <input type="range" id="width-range" min="60" max="100" step="5" value="100" aria-describedby="width-help">
-            <input type="number" id="width-number" min="60" max="100" step="5" value="100"
+            <input type="range" id="width-range" min="30" max="100" step="5" value="100" aria-describedby="width-help">
+            <input type="number" id="width-number" min="30" max="100" step="5" value="100"
               aria-label="Text width percentage" aria-describedby="width-help">
           </div>
-          <div id="width-help" class="sr-only">Adjust text area width from 60% to 100% of screen width</div>
+          <div id="width-help" class="sr-only">Adjust text area width from 30% to 100% of screen width</div>
         </div>
 
         <div class="setting slider">
@@ -1577,7 +1604,7 @@
           state.fontSize = validateNumber(settings.fontSize, 16, 80, 32);
         }
         if (typeof settings.textWidth === 'number') {
-          state.textWidth = validateNumber(settings.textWidth, 60, 100, 100);
+          state.textWidth = validateNumber(settings.textWidth, 30, 100, 100);
         }
         if (typeof settings.guidePosition === 'number') {
           state.guidePosition = validateNumber(settings.guidePosition, 30, 50, 40);
@@ -1719,12 +1746,7 @@
         if (elements.scrollContainer) {
           // Only apply width restriction on desktop (screen width > 1024px)
           const isDesktop = window.innerWidth > 1024;
-          if (isDesktop) {
-            elements.scrollContainer.style.maxWidth = state.textWidth + "%";
-          } else {
-            // Reset to full width on mobile/tablet
-            elements.scrollContainer.style.maxWidth = "100%";
-          }
+          elements.scrollContainer.style.setProperty('--text-width', (isDesktop ? state.textWidth : 100) + "%");
         }
       } catch (error) {
         console.error('Error applying text width:', error);
@@ -2435,7 +2457,7 @@
      * @param {string|number} value - New width percentage value
      */
     function updateTextWidth(value, commit = false) {
-      state.textWidth = validateNumber(value, 60, 100, 100);
+      state.textWidth = validateNumber(value, 30, 100, 100);
       elements.widthRange.value = elements.widthNumber.value = state.textWidth;
       updateRangeProgress(elements.widthRange);
       if (commit) {
