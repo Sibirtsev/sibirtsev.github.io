@@ -34,6 +34,29 @@ npm run dev
 
 Материалы появляются в `content/ru/posts/` или `content/en/posts/`, проекты — в `portfolio/` соответствующего языка. Команда печатает путь созданного файла. Существующий файл не перезаписывается.
 
+## Фотографии и другие медиа
+
+При создании материала автоматически появляются две пустые папки, без заглушек:
+
+```text
+npm run essay -- my-story
+content/ru/posts/my-story.md
+static/images/posts/my-story/
+static/media/posts/my-story/
+```
+
+Положите фотографию `photo.jpg` в `static/images/posts/my-story/` и вставьте в текст:
+
+```markdown
+![Описание фотографии](/images/posts/my-story/photo.jpg)
+```
+
+Для английского материала (`npm run essay -- my-story en`) папки находятся в `static/en/images/posts/my-story/` и `static/en/media/posts/my-story/`. Вставка: `![Photo description](/en/images/posts/my-story/photo.jpg)`. Для проектов вместо `posts` используется `portfolio`. Команда печатает готовый пример пути.
+
+В `media` можно положить PDF, аудио и другие файлы. Ссылка: `[Скачать PDF](/media/posts/my-story/document.pdf)`. Для обложки статьи добавьте в front matter `image: "/images/posts/my-story/photo.jpg"` и `image_alt: "Описание фотографии"`; для книги такой же путь можно указать в `book.cover`.
+
+Пути в Markdown начинаются с `/`, без `static`. Предпочтительны короткие имена файлов латиницей через дефис. Папки можно удалить, если медиа не нужны; Git не сохраняет пустые папки. Для существующих статей папки с такой же структурой можно создать вручную. Файлы публикуются как есть: перед добавлением уменьшите слишком большие фотографии. Всё в `static` доступно публично, даже если статья пока черновик.
+
 ## От черновика к публикации
 
 1. Выполните, например, `npm run essay -- my-story`.

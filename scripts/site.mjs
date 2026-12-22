@@ -55,14 +55,18 @@ try {
   } else if (command === 'setup') await setup();
   else {
     let hugoArgs;
+    let mediaPaths;
     if (command === 'new') {
       const [kind, slug, lang = 'ru', ...extra] = args;
       if (!kinds.includes(kind) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || '') || !['ru', 'en'].includes(lang) || extra.length) {
         throw new Error('Usage: npm run new -- <kind> <latin-slug> [ru|en]');
       }
-      const path = `content/${lang}/${kind === 'project' ? 'portfolio' : 'posts'}/${slug}.md`;
+      const section = kind === 'project' ? 'portfolio' : 'posts';
+      const path = `content/${lang}/${section}/${slug}.md`;
       if (existsSync(path)) throw new Error(`Already exists: ${path}`);
       hugoArgs = ['new', 'content', '--kind', kind, path];
+      const prefix = lang === 'ru' ? '' : `${lang}/`;
+      mediaPaths = [`${prefix}images/${section}/${slug}`, `${prefix}media/${section}/${slug}`];
     } else if (command === 'dev') hugoArgs = ['server', '--buildDrafts', '--disableFastRender', '--bind', '127.0.0.1', '--baseURL', 'http://localhost:1313/'];
     else if (command === 'build') hugoArgs = ['--gc', '--minify', '--cleanDestinationDir'];
     else if (command === 'check') hugoArgs = ['--buildDrafts', '--destination', '.checks/site', '--panicOnWarning'];
@@ -73,6 +77,13 @@ try {
       throw new Error(`Hugo ${version} required. Run: npm run setup`);
     }
     run(binary, hugoArgs);
+    if (mediaPaths) {
+      for (const path of mediaPaths) {
+        mkdirSync(join('static', path), { recursive: true });
+        console.log(`Media folder: static/${path}/`);
+      }
+      console.log(`Markdown: ![Photo description](/${mediaPaths[0]}/photo.jpg)`);
+    }
   }
 } catch (error) {
   console.error(error.message);
