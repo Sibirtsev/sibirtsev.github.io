@@ -2,13 +2,11 @@ baseURL = 'https://sibirtsev.com/'
 canonifyURLs = true
 locale = 'ru-RU'
 title = 'Alexey Sibirtsev'
-theme = 'SiberianCoder'
+theme = 'quiet-journal'
 googleAnalytics = "G-FYR06ENQX2"
 enableRobotsTXT = true
 
 defaultContentLanguage = 'ru'
-# defaultContentLanguageInSubdir = true
-# disableDefaultLanguageRedirect = false
 
 
 [markup.goldmark.renderer]
@@ -21,7 +19,11 @@ pagerSize = 5
   tag = "tags"
   category = "categories"
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [params]
+  youtube = "https://www.youtube.com/@sibirtsev-live"
   description = "Личный сайт Алексея Сибирцева: посты, заметки и проекты."
   images = ["/apple-touch-icon.png"]
   logo = "/favicon-32x32.png"
@@ -41,6 +43,10 @@ pagerSize = 5
 [[params.links]]
   name = "Guitar helper"
   url = "https://sixstringsapp.com/"
+
+[[params.links]]
+  name = "Six Strings Art"
+  url = "https://sixstringsart.com/"
 
 [languages]
   [languages.ru]
@@ -63,10 +69,6 @@ pagerSize = 5
       url = "/posts/"
       weight = 2
 
-      [[languages.ru.menu.main]]
-      name = "Ютуб"
-      url = "https://www.youtube.com/@alexey.sibirtsev"
-      weight = 3
 
   [languages.en]
     contentDir = 'content/en'
@@ -87,10 +89,6 @@ pagerSize = 5
       url = "/en/posts/"
       weight = 2
 
-      [[languages.en.menu.main]]
-      name = "Youtube"
-      url = "https://www.youtube.com/@alexey.sibirtsev"
-      weight = 3
 
   [languages.de]
     contentDir = 'content/de'
@@ -113,7 +111,7 @@ pagerSize = 5
     style = "github"
     lineNos = false
     lineNumbersInTable = false
-    noClasses = false
+    noClasses = true
   [markup.tableOfContents]
     startLevel = 1
     endLevel = 6
@@ -123,24 +121,3 @@ pagerSize = 5
   changefreq = "monthly"
   priority = 0.5
   filename = "sitemap.xml"
-
-[build]
-  [build.buildStats]
-    enable = true
-  [[build.cachebusters]]
-    source = 'assets/notwatching/hugo_stats\.json'
-    target = 'css'
-  [[build.cachebusters]]
-    source = '(postcss|tailwind)\.config\.js'
-    target = 'css'
-[module]
-  [[module.mounts]]
-    source = 'assets'
-    target = 'assets'
-  [[module.mounts]]
-    disableWatch = true
-    source = 'hugo_stats.json'
-    target = 'assets/notwatching/hugo_stats.json'
-  [[module.mounts]]
-    source = 'static'
-    target = 'static'

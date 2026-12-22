@@ -1,0 +1,4 @@
+name = "Quiet Journal"
+license = "MIT"
+description = "A quiet bilingual personal journal"
+min_version = "0.173.0"

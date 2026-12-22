@@ -1,0 +1,1 @@
+{{ define "main" }}<div class="reading"><p class="eyebrow">404</p><h1>{{ partial "label.html" (slice . "Страница не найдена" "Page not found") }}</h1><p><a href="{{ .Site.Home.RelPermalink }}">{{ partial "label.html" (slice . "Вернуться в журнал →" "Back to the journal →") }}</a></p></div>{{ end }}

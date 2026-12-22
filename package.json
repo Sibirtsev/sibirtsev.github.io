@@ -1,11 +1,24 @@
 {
+  "name": "sibirtsev-journal",
   "private": true,
   "scripts": {
-    "build": "hugo --gc --minify",
-    "dev": "hugo server --buildDrafts --disableFastRender --bind 127.0.0.1 --baseURL http://localhost:1313/"
+    "setup": "node scripts/site.mjs setup",
+    "dev": "node scripts/site.mjs dev",
+    "build": "node scripts/site.mjs build",
+    "check": "node scripts/site.mjs check",
+    "help": "node scripts/site.mjs help",
+    "new": "node scripts/site.mjs new",
+    "post": "node scripts/site.mjs new article",
+    "essay": "node scripts/site.mjs new essay",
+    "book": "node scripts/site.mjs new book-review",
+    "movie": "node scripts/site.mjs new movie-review",
+    "note": "node scripts/site.mjs new note",
+    "tutorial": "node scripts/site.mjs new tutorial",
+    "recipe": "node scripts/site.mjs new recipe",
+    "project": "node scripts/site.mjs new project",
+    "test": "node --test tests/site.test.mjs"
   },
-  "devDependencies": {
-    "@tailwindcss/cli": "4.3.3",
-    "tailwindcss": "4.3.3"
+  "engines": {
+    "node": ">=22"
   }
 }

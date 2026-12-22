@@ -1,0 +1,1 @@
+<div class="meta">{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ end }}{{ .ReadingTime }} {{ partial "label.html" (slice . "мин чтения" "min read") }}{{ range .GetTerms "categories" }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>

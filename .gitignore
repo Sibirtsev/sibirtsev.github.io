@@ -1,7 +1,8 @@
-public/*
-resources/*
+public/
+resources/
 node_modules/
-tailwindcss
-tailwindcss.exe
+.tools/
+.checks/
+.playwright-mcp/
 .hugo_build.lock
 *.zip

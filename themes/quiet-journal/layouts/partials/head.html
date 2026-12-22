@@ -1,0 +1,8 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+<script>try{var t=localStorage.getItem('journal-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+{{ $css := resources.Get "quiet/journal.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<link rel="icon" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | relLangURL }}" title="{{ .Site.Title }}">
+{{ partial "seo.html" . }}
+{{ if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}
