@@ -68,6 +68,8 @@ links:
 
 ## Видео, изображения и ссылки
 
+Иконки сайта находятся в `static/`: SVG/ICO/PNG favicon, Apple Touch и Android/maskable в `icons/`. Подключение — в `layouts/partials/head.html`, список Android-иконок и цвета — в `static/site.webmanifest`. Комплект взят из `sibirtsev-quiet-journal-icons.zip`; прежние корневые адреса Android-иконок также сохранены.
+
 Ссылка канала задаётся только в `params.youtube` файла `config.toml`; социальные ссылки — `params.social`, дополнительные проекты — `params.links`.
 
 Для видео статьи используйте `youtube: "_ep30h69eL0"` (11-символьный ID) либо shortcode `{{< youtube _ep30h69eL0 >}}`. Плеер youtube-nocookie создаётся после нажатия; до этого сторонние ресурсы видео не загружаются. Без JS остаётся ссылка на YouTube.

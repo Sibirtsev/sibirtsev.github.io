@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Sibirtsev — открытая книга и дорога</title>
+  <rect width="512" height="512" rx="104" fill="#33485A"/>
+  <g id="book">
+    <!-- The cover, visibly wider than the pages. -->
+    <path d="M75 162 Q160 126 256 176 Q352 126 437 162 L437 361 Q352 334 256 387 Q160 334 75 361Z" fill="#8295A1"/>
+    <!-- Open pages. The two central curves make a continuous book silhouette. -->
+    <path d="M91 141 Q177 119 256 169 L256 365 Q179 319 91 340Z" fill="#F7F6F2"/>
+    <path d="M256 169 Q335 119 421 141 L421 340 Q333 319 256 365Z" fill="#E5E9E8"/>
+    <!-- Two quiet editorial lines, flowing with the left page. -->
+    <path d="M119 193 Q176 183 224 207 M119 225 Q170 216 207 234" fill="none" stroke="#8295A1" stroke-width="9" stroke-linecap="round"/>
+    <!-- A tapered winding road, from the reader toward the horizon. -->
+    <path d="M270 356 C317 330 389 304 378 266 C370 239 317 259 318 227 C319 208 345 195 363 180 L350 181 C324 195 297 210 297 230 C297 267 351 259 346 279 C340 299 283 309 256 327 L256 365Z" fill="#33485A"/>
+    <!-- Short centerline, deliberately wide enough for reduced sizes. -->
+    <path d="M290 329 Q312 317 324 309" fill="none" stroke="#C7D1D4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
